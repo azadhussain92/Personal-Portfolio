@@ -33,6 +33,7 @@ The primary objective is to build a maintainable and dynamic portfolio applicati
 - CSS3
 - JavaScript
 - Bootstrap
+- Tailwind CSS
 
 ### Tools
 - Visual Studio Code
