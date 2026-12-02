@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azad Hussain | Python Full Stack Developer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fraunces (Editorial Serif) & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,7 family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    {% load static %}
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF6F0',
+                        terracotta: '#D9653B',
+                        charcoal: '#1A1816',
+                        navybtn: '#1E293B',
+                    },
+                    fontFamily: {
+                        serif: ['Fraunces', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-cream text-charcoal font-sans antialiased">
+
+    <!-- Top Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-stone-200/70">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span
+                    class="w-10 h-10 rounded-lg bg-navybtn text-white font-bold flex items-center justify-center text-sm shadow-sm">AH</span>
+                <span class="font-serif font-bold text-lg tracking-tight">Azad Hussain</span>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600">
+                <a href="#home" class="nav-link text-charcoal border-b-2 border-terracotta pb-1">Home</a>
+                <a href="#about" class="nav-link hover:text-charcoal transition pb-1">About</a>
+                <a href="#skills" class="nav-link hover:text-charcoal transition pb-1">Skills</a>
+                <a href="#experience" class="nav-link hover:text-charcoal transition pb-1">Experience</a>
+                <a href="#projects" class="nav-link hover:text-charcoal transition pb-1">Projects</a>
+                <a href="#education" class="nav-link hover:text-charcoal transition pb-1">Education</a>
+                <a href="#certificates" class="nav-link hover:text-charcoal transition pb-1">Certificates</a>
+                <a href="#contact" class="nav-link hover:text-charcoal transition pb-1">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <a href="/media/azad_resume.pdf" target="_blank"class="px-5 py-2 rounded-full border border-stone-400 text-sm font-medium hover:bg-stone-100 transition">Resume</a>
+                <a href="#contact"class="px-5 py-2 rounded-full bg-navybtn text-white text-sm font-medium hover:bg-slate-800 transition">Hire Me &rarr;</a>
+            </div>
+        </div>
+    </header>
+
+    {% if messages %}
+    <div class="max-w-6xl mx-auto px-6 mt-4">
+        {% for message in messages %}
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Hero Section -->
+    <section id="home" class="max-w-6xl mx-auto px-6 pt-16 pb-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <!-- Status Badge -->
+                <div
+                    class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Available for work · Pan India
+                </div>
+
+                <p class="text-terracotta text-xs font-bold tracking-widest uppercase">DATA SCIENCE & FULL STACK
+                    DEVELOPER</p>
+                <h1 class="font-serif text-5xl sm:text-6xl text-charcoal font-bold leading-[1.15]">
+                    I build scalable
+                    <span class="text-terracotta italic font-normal">backend systems</span>
+                    - and transform ideas into
+                    <span class="text-terracotta italic font-normal">powerful full-stack web apps</span>.
+                </h1>
+                <!-- Headline ke baad yeh add karein -->
+                <div class="flex items-center gap-1.5 text-sm sm:text-base font-medium text-stone-700">
+                    <span>Currently building &rarr;</span>
+                    <span id="typewriter-text" class="text-terracotta font-semibold font-mono"></span>
+                    <span class="w-0.5 h-4 bg-terracotta animate-pulse"></span>
+                </div>
+                <p class="text-stone-600 text-base leading-relaxed max-w-xl">
+                    Python Full Stack Developer passionate about building scalable web
+                    applications, secure REST APIs, and reliable backend systems using
+                    Python, Django, FastAPI, and SQL. Focused on clean code, responsive
+                    interfaces, and developing practical software solutions that solve
+                    real-world problems.
+                </p>
+                <div class="flex flex-wrap items-center gap-4 pt-3">
+                    <a href="/media/azad_resume.pdf" download class="px-6 py-3 rounded-full bg-navybtn text-white font-medium text-sm hover:bg-slate-800 transition shadow-sm">
+                        Download Resume
+                    </a>
+                    <a href="#projects" class="px-6 py-3 rounded-full border border-stone-400 text-charcoal font-medium text-sm hover:bg-stone-100 transition">View
+                        Projects
+                    </a>
+                </div>
+                <!-- Stats Counters -->
+                <div class="grid grid-cols-3 gap-6 pt-10 border-t border-stone-200 max-w-lg">
+                    <div>
+                        <p class="font-serif text-4xl font-bold text-navybtn">8<span class="text-terracotta">+</span>
+                        </p>
+                        <p class="text-xs text-stone-500 mt-1 uppercase font-semibold">Projects</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-4xl font-bold text-navybtn">500<span class="text-terracotta">+</span>
+                        </p>
+                        <p class="text-xs text-stone-500 mt-1 uppercase font-semibold">Hours Coding</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-4xl font-bold text-navybtn">7<span class="text-terracotta">+</span>
+                        </p>
+                        <p class="text-xs text-stone-500 mt-1 uppercase font-semibold">Certifications</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Image Frame with Floating Badges -->
+            <div class="lg:col-span-5 relative flex justify-center">
+                <div class="relative w-80 h-96 sm:w-96 sm:h-[460px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-stone-200">
+                    <img src="{% static 'images/photo1.png' %}" alt="Azad Hussain" class="w-full h-full object-cover">
+                </div>
+                <!-- Location badge -->
+                <div class="absolute top-6 -left-2 sm:left-4 bg-white/95 backdrop-blur-md px-4 py-2 rounded-full shadow-lg border border-stone-200 text-xs font-semibold flex items-center gap-1.5">
+                    <span class="text-terracotta">📍</span> Bengaluru, India
+                </div>
+                <!-- Status badge -->
+                <div class="absolute bottom-6 -right-2 sm:right-4 bg-white/95 backdrop-blur-md px-4 py-2 rounded-full shadow-lg border border-stone-200 text-xs font-semibold flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Open to Work
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Marquee Tech Ribbon -->
+    <div class="border-y border-stone-200 bg-white/70 py-4 overflow-x-auto">
+        <div class="flex gap-4 justify-around min-w-[720px] text-xs font-medium text-stone-600 px-6">
+            <span class="px-3 py-1 bg-white border border-stone-200 rounded-md">Python</span>
+            <span class="px-3 py-1 bg-white border border-stone-200 rounded-md">Django</span>
+            <span class="px-3 py-1 bg-white border border-stone-200 rounded-md">FastAPI</span>
+            <span class="px-3 py-1 bg-white border border-stone-200 rounded-md">REST APIs</span>
+            <span class="px-3 py-1 bg-white border border-stone-200 rounded-md">SQL</span>
+            <span class="px-3 py-1 bg-white border border-stone-200 rounded-md">PostgreSQL</span>
+            <span class="px-3 py-1 bg-white border border-stone-200 rounded-md">JavaScript</span>
+            <span class="px-3 py-1 bg-white border border-stone-200 rounded-md">Bootstrap</span>
+            <span class="px-3 py-1 bg-white border border-stone-200 rounded-md">Git</span>
+        </div>
+    </div>
+    <!-- 01 / About Section -->
+    <section id="about" class="max-w-6xl mx-auto px-6 py-24">
+        <p class="text-terracotta text-xs font-mono uppercase tracking-widest mb-3">01 / About</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold mb-12">Who I am</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div class="lg:col-span-6 space-y-6 text-stone-700 leading-relaxed">
+                <p>
+                    I'm a <strong class="text-charcoal font-semibold">Python Full Stack Developer</strong> passionate
+                    about building web applications and backend systems. I focus on writing clean logic, scalable APIs,
+                    and building practical solutions that solve real-world problems.
+                </p>
+                <p>
+                    Skilled in <strong class="text-charcoal font-semibold">Python, Django, FastAPI, REST APIs, SQL, and
+                        Modern Frontends</strong>, I enjoy taking an idea from raw architecture to fully deployed
+                    production applications.
+                </p>
+                <div class="pt-6 border-t border-stone-200 space-y-3 text-sm">
+                    <div class="flex justify-between py-1 border-b border-stone-100">
+                        <span class="text-stone-500">Location</span>
+                        <span class="font-semibold">Bengaluru, India</span>
+                    </div>
+                    <div class="flex justify-between py-1 border-b border-stone-100">
+                        <span class="text-stone-500">Focus</span>
+                        <span class="font-semibold">Python · Django · Backend & Full Stack</span>
+                    </div>
+                    <div class="flex justify-between py-1">
+                        <span class="text-stone-500">Status</span>
+                        <span class="font-semibold text-emerald-700">Open to Work</span>
+                    </div>
+                </div>
+            </div>
+            <!-- About Highlight Cards -->
+            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-sm">
+                    <span class="text-terracotta text-xs font-mono font-semibold">01</span>
+                    <h3 class="font-serif font-bold text-lg mt-1 mb-2">Backend Architecture</h3>
+                    <p class="text-xs text-stone-500">Django, FastAPI, RESTful APIs, JWT Auth, Django ORM</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-sm">
+                    <span class="text-terracotta text-xs font-mono font-semibold">02</span>
+                    <h3 class="font-serif font-bold text-lg mt-1 mb-2">Database Design</h3>
+                    <p class="text-xs text-stone-500">PostgreSQL, MySQL, Normalization, Query Optimization</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-sm">
+                    <span class="text-terracotta text-xs font-mono font-semibold">03</span>
+                    <h3 class="font-serif font-bold text-lg mt-1 mb-2">Frontend Development</h3>
+                    <p class="text-xs text-stone-500">HTML5, CSS3, JavaScript, Tailwind CSS, Bootstrap 5</p>
+                </div>
+            </div>
+        </div>
+        <!-- Three cards highlighting key strengths at the end of the About section. -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-12">
+            <!-- Card 1 -->
+            <div class="bg-white p-7 rounded-2xl border border-stone-200/90 border-l-4 border-l-terracotta shadow-sm hover:shadow-md transition">
+                <h3 class="font-serif font-bold text-lg text-charcoal mb-2">Fast Learner</h3>
+                <p class="text-xs text-stone-500 leading-relaxed">
+                    500+ hours of deliberate learning across Python, backend systems, database engineering, and
+                    full-stack architecture.
+                </p>
+            </div>
+            <!-- Card 2 -->
+            <div class="bg-white p-7 rounded-2xl border border-stone-200/90 border-l-4 border-l-terracotta shadow-sm hover:shadow-md transition">
+                <h3 class="font-serif font-bold text-lg text-charcoal mb-2">End-to-End Ownership</h3>
+                <p class="text-xs text-stone-500 leading-relaxed">
+                    I take a problem from raw requirements and database modeling to a deployed, production-ready web
+                    application.
+                </p>
+            </div>
+            <!-- Card 3 -->
+            <div class="bg-white p-7 rounded-2xl border border-stone-200/90 border-l-4 border-l-terracotta shadow-sm hover:shadow-md transition">
+                <h3 class="font-serif font-bold text-lg text-charcoal mb-2">Data-to-Decision Mindset</h3>
+                <p class="text-xs text-stone-500 leading-relaxed">
+                    I write clean APIs and communicate insights clearly so users and stakeholders can act, not just
+                    admire data.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- 02 / Tech Stack -->
+    <section id="skills" class="max-w-6xl mx-auto px-6 py-20 border-t border-stone-200">
+        <p class="text-terracotta text-xs font-mono uppercase tracking-widest mb-3">02 / Skills</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold mb-10 text-charcoal">Tech Stack</h2>
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2.5 mb-10" id="tech-filters-group">
+            <button type="button" onclick="filterTechCategory('core', this)" class="tech-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-navybtn text-white shadow-sm transition">
+                Core
+            </button>
+            <button type="button" onclick="filterTechCategory('data', this)" class="tech-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition">
+                Data & Analytics
+            </button>
+            <button type="button" onclick="filterTechCategory('ml', this)" class="tech-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition">
+                Machine Learning
+            </button>
+            <button type="button" onclick="filterTechCategory('backend', this)" class="tech-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition">
+                Backend
+            </button>
+            <button type="button" onclick="filterTechCategory('Database', this)" class="tech-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition">
+                Database
+            </button>
+            <button type="button" onclick="filterTechCategory('frontend', this)" class="tech-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition">
+                Frontend
+            </button>
+            <button type="button" onclick="filterTechCategory('tools', this)" class="tech-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition">
+                Tools
+            </button>
+        </div>
+        <!-- 6-Column Icon Cards Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4" id="tech-cards-box">
+            {% for tech in skills_data %}
+            <div class="tech-card-item bg-white p-6 rounded-2xl border border-stone-200 shadow-sm flex flex-col items-center justify-center gap-3.5 hover:shadow-md hover:-translate-y-0.5 transition"
+                data-cat="{{ tech.category }}">
+                <div class="w-10 h-10 flex items-center justify-center">
+                    <img src="{{ tech.icon }}" alt="{{ tech.name }}" class="max-w-full max-h-full object-contain">
+                </div>
+                <span class="text-xs font-semibold text-stone-700 tracking-tight">{{ tech.name }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- 03 / Work Experience -->
+    <section id="experience" class="max-w-6xl mx-auto px-6 py-20 border-t border-stone-200">
+        <p class="text-terracotta text-xs font-mono uppercase tracking-widest mb-3">03 / Experience</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold mb-12 text-charcoal">Work Experience</h2>
+        <div class="space-y-12">
+            {% for exp in experiences %}
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pb-8 border-b border-stone-200/80">
+                <!-- Period -->
+                <div class="md:col-span-3 text-terracotta font-mono text-xs uppercase font-medium">
+                    {{ exp.period }}
+                </div>
+                <!-- Role & Details -->
+                <div class="md:col-span-9 space-y-3">
+                    <h3 class="font-serif text-xl font-bold text-charcoal">{{ exp.role }}</h3>
+                    <p class="text-sm text-stone-500 font-medium">{{ exp.company }}</p>
+                    <!-- Display each tag in its own badge. -->
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        {% if exp.get_tag_list %}
+                        {% for tag in exp.get_tag_list %}
+                        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200/60">
+                            {{ tag }}
+                        </span>
+                        {% endfor %}
+                        {% else %}
+                        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200/60">
+                            {{ exp.tags }}
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pb-8 border-b border-stone-200/80">
+                <div class="md:col-span-3 text-terracotta font-mono text-xs uppercase font-medium">2024 – Present</div>
+                <div class="md:col-span-9 space-y-3">
+                    <h3 class="font-serif text-xl font-bold text-charcoal">Python Full Stack Developer Intern</h3>
+                    <p class="text-sm text-stone-500 font-medium">Bengaluru, India</p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200/60">Django REST Framework
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200/60">Database Optimization
+                        </span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- 04 / Projects Section -->
+    <section id="projects" class="max-w-6xl mx-auto px-6 py-20 border-t border-stone-200">
+        <p class="text-terracotta text-xs font-mono uppercase tracking-widest mb-3">04 / Projects</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold mb-8 text-charcoal">Featured Work</h2>
+        <!-- Category Filter Buttons Row -->
+        <div class="flex flex-wrap gap-2.5 mb-12" id="project-filter-group">
+            <button type="button" onclick="filterProjects('all', this)" class="proj-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-terracotta text-white shadow-sm transition cursor-pointer">
+                All
+            </button>
+            <button type="button" onclick="filterProjects('full_stack', this)" class="proj-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition cursor-pointer">
+                Full Stack
+            </button>
+            <button type="button" onclick="filterProjects('ml &dl', this)" class="proj-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition cursor-pointer">
+                Machine Learning
+            </button>
+            <button type="button" onclick="filterProjects('data_bi', this)" class="proj-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition cursor-pointer">
+                Data & BI
+            </button>
+            <button type="button" onclick="filterProjects('web', this)" class="proj-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition cursor-pointer">
+                Web Dev
+            </button>
+        </div>
+        <!-- 1. FEATURED PROJECT CARD -->
+        {% if featured_project %}
+        <div id="featured-project-card"
+            class="bg-white rounded-3xl border border-stone-200/90 overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 mb-16 transition-all duration-300"
+            data-cat="{{ featured_project.category }}">
+            <!-- Left Screenshot -->
+            <div class="lg:col-span-6 bg-stone-50/60 p-6 sm:p-8 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-stone-200/80">
+                {% if featured_project.image %}
+                <img src="{{ featured_project.image.url }}" alt="{{ featured_project.title }}" class="rounded-2xl shadow-sm border border-stone-200/90 max-h-[420px] w-full object-contain bg-white">
+                {% else %}
+                <div class="w-full h-80 bg-stone-100 rounded-2xl flex items-center justify-center text-stone-400 font-mono text-xs">
+                    No Screenshot Preview
+                </div>
+                {% endif %}
+            </div>
+            <!-- Right Content -->
+            <div class="lg:col-span-6 p-8 lg:p-12 flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                    <!-- Category Display Name -->
+                    <span class="text-terracotta font-mono text-xs uppercase tracking-wider font-semibold block">
+                        {{ featured_project.get_category_display|default:featured_project.category }}
+                    </span>
+                    <h3 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal tracking-tight">
+                        {{ featured_project.title }}
+                    </h3>
+                    <p class="text-stone-600 text-sm italic leading-relaxed">
+                        {{ featured_project.description }}
+                    </p>
+                    <!-- Problem / Approach / Result Box -->
+                    {% if featured_project.problem or featured_project.approach or featured_project.result %}
+                    <div class="bg-[#F6F1EA] rounded-xl px-2 space-y-2 text-[10px] text-stone-700 border border-stone-200/70">
+                        {% if featured_project.problem %}
+                        <div>
+                            <span class="font-bold text-charcoal inline-block mr-1">Problem:</span>
+                            <span class="leading-snug text-stone-600">{{ featured_project.problem }}</span>
+                        </div>
+                        {% endif %}
+                        {% if featured_project.approach %}
+                        <div>
+                            <span class="font-bold text-charcoal inline-block mr-1">Approach:</span>
+                            <span class="leading-snug text-stone-600">{{ featured_project.approach }}</span>
+                        </div>
+                        {% endif %}
+                        {% if featured_project.result %}
+                        <div>
+                            <span class="font-bold text-charcoal inline-block mr-1">Result:</span>
+                            <span class="leading-snug text-stone-600">{{ featured_project.result }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                    <!-- Tech Chips -->
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        {% if featured_project.get_tech_list %}
+                        {% for tech in featured_project.get_tech_list|slice:":5" %}
+                        <span class="px-3 py-1 bg-stone-100 border border-stone-200 text-stone-700 rounded-md text-xs font-medium">
+                            {{ tech }}
+                        </span>
+                        {% endfor %}
+                        {% if featured_project.get_tech_list|length > 5 %}
+                        <span class="px-2.5 py-1 bg-[#FDF0EB] text-terracotta border border-[#F9DDD2] rounded-md text-xs font-bold">
+                            +{{ featured_project.get_tech_list|length|add:"-5" }}
+                        </span>
+                        {% endif %}
+                        {% else %}
+                        <span class="px-3 py-1 bg-stone-100 border border-stone-200 text-stone-700 rounded-md text-xs font-medium">
+                            {{ featured_project.technologies }}
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-3 pt-2">
+                    {% if featured_project.github_link %}
+                    <a href="{{ featured_project.github_link }}" target="_blank" class="px-6 py-2.5 rounded-full border border-stone-400 text-charcoal text-xs font-semibold hover:bg-stone-100 transition">
+                        GitHub
+                    </a>
+                    {% endif %}
+
+                    {% if featured_project.live_link %}
+                    <a href="{{ featured_project.live_link }}" target="_blank" class="px-6 py-2.5 rounded-full bg-navybtn text-white text-xs font-semibold hover:bg-slate-800 transition shadow-sm">
+                        Live Demo &rarr;
+                    </a>
+                    {% else %}
+                    <a href="{% url 'project_details' featured_project.slug %}" class="px-6 py-2.5 rounded-full bg-navybtn text-white text-xs font-semibold hover:bg-slate-800 transition shadow-sm">
+                        Live Demo &rarr;
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- 2. MORE PROJECTS (3-COLUMN GRID) -->
+        <h3 class="font-serif text-2xl font-bold mb-8 text-charcoal">More Projects</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {% for proj in projects %}
+            <div class="project-item-card bg-white rounded-2xl border border-stone-200/90 overflow-hidden shadow-sm flex flex-col justify-between hover:shadow-md transition" data-cat="{{ proj.category }}">
+                <!-- Project Image Thumbnail -->
+                <div class="h-48 bg-[#FAF6F0] p-3 overflow-hidden flex items-center justify-center border-b border-stone-100">
+                    {% if proj.image %}
+                    <img src="{{ proj.image.url }}" alt="{{ proj.title }}" class="max-w-full max-h-full object-contain rounded-lg">
+                    {% else %}
+                    <span class="text-xs font-mono text-stone-400">No Image Available</span>
+                    {% endif %}
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <span class="text-terracotta font-mono text-[10px] uppercase tracking-wider font-semibold block">
+                            {{ proj.get_category_display|default:proj.category }}
+                        </span>
+                        <h4 class="font-serif font-bold text-lg text-charcoal leading-snug">
+                            {{ proj.title }}
+                        </h4>
+                        <p class="text-stone-500 text-xs leading-relaxed line-clamp-3">
+                            {{ proj.description }}
+                        </p>
+                    </div>
+                    <!-- Chips & Links -->
+                    <div class="space-y-3 pt-2">
+                        <div class="flex flex-wrap gap-1.5">
+                            {% if proj.get_tech_list %}
+                            {% for tech in proj.get_tech_list|slice:":3" %}
+                            <span class="px-2.5 py-0.5 bg-stone-100 border border-stone-200 text-stone-600 rounded text-[11px] font-medium">
+                                {{ tech }}
+                            </span>
+                            {% endfor %}
+                            {% if proj.get_tech_list|length > 3 %}
+                            <span class="px-2 py-0.5 bg-[#FDF0EB] text-terracotta border border-[#F9DDD2] rounded text-[10px] font-semibold">
+                                +{{ proj.get_tech_list|length|add:"-3" }}
+                            </span>
+                            {% endif %}
+                            {% else %}
+                            <span class="px-2.5 py-0.5 bg-stone-100 border border-stone-200 text-stone-600 rounded text-[11px] font-medium">
+                                {{ proj.technologies }}
+                            </span>
+                            {% endif %}
+                        </div>
+                        <div class="flex items-center gap-4 text-xs font-bold pt-3 border-t border-stone-100">
+                            <a href="{% url 'project_details' proj.slug %}" class="text-stone-700 hover:text-charcoal transition"> Details &rarr;
+                            </a>
+                            {% if proj.github_link %}
+                            <a href="{{ proj.github_link }}" target="_blank" class="text-terracotta hover:underline transition"> GitHub &rarr;
+                            </a>
+                            {% endif %}
+                            {% if proj.live_link %}
+                            <a href="{{ proj.live_link }}" target="_blank" class="text-terracotta hover:underline transition"> Live Demo &rarr;
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="col-span-3 text-center py-8 text-stone-500 text-sm">No additional projects available yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- 05 / Education Section -->
+    <section id="education" class="max-w-6xl mx-auto px-6 py-20 border-t border-stone-200">
+        <p class="text-terracotta text-xs font-mono uppercase tracking-widest mb-3">05 / Education</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold mb-12 text-charcoal">Education</h2>
+        <div class="space-y-10">
+            {% for edu in education %}
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pb-8 border-b border-stone-200/80">
+                <!-- Year / Duration -->
+                <div class="md:col-span-3 text-terracotta font-mono text-xs uppercase font-medium">
+                    {{ edu.duration }}
+                </div>
+                <!-- Degree & College -->
+                <div class="md:col-span-9 space-y-2">
+                    <h3 class="font-serif text-xl font-bold text-charcoal">{{ edu.degree }}</h3>
+                    <p class="text-sm font-medium text-stone-600">{{ edu.institution }}</p>
+                    {% if edu.details %}
+                    <p class="text-xs text-stone-500 leading-relaxed max-w-2xl">{{ edu.details }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <!-- Fallback static data if database is empty -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pb-8 border-b border-stone-200/80">
+                <div class="md:col-span-3 text-terracotta font-mono text-xs uppercase font-medium">2021–2025</div>
+                <div class="md:col-span-9 space-y-2">
+                    <h3 class="font-serif text-xl font-bold text-charcoal">B.E. Computer Science & Engineering</h3>
+                    <p class="text-sm font-medium text-stone-600">Anna University</p>
+                    <p class="text-xs text-stone-500 leading-relaxed">Focused on data structures, algorithms, database management, and full-stack software development.</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pb-8 border-b border-stone-200/80">
+                <div class="md:col-span-3 text-terracotta font-mono text-xs uppercase font-medium">2018–2020</div>
+                <div class="md:col-span-9 space-y-2">
+                    <h3 class="font-serif text-xl font-bold text-charcoal">Higher Secondary (12th)</h3>
+                    <p class="text-sm font-medium text-stone-600">Science & Mathematics</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    <!-- 06 / Certifications Section -->
+    <section id="certificates" class="max-w-6xl mx-auto px-6 py-20 border-t border-stone-200">
+        <p class="text-terracotta text-xs font-mono uppercase tracking-widest mb-3">06 / Certifications</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold mb-10 text-charcoal">Certifications</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for cert in certificates %}
+            <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition">
+                <!-- Certificate Image Preview -->
+                <div class="h-40 bg-stone-100 overflow-hidden flex items-center justify-center border-b border-stone-100">
+                    {% if cert.certificate_image %}
+                    <img src="{{ cert.certificate_image.url }}" alt="{{ cert.title }}" class="w-full h-full object-cover">
+                    {% else %}
+                    <span class="text-xs font-mono text-stone-400">No Image Uploaded</span>
+                    {% endif %}
+                </div>
+                <!-- Details & Link -->
+                <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+                    <div>
+                        <h4 class="font-serif font-bold text-base text-charcoal line-clamp-2">{{ cert.title }}</h4>
+                        <p class="text-terracotta text-xs font-medium mt-1">{{ cert.issuing_organization }}</p>
+                        {% if cert.issue_date %}
+                        <span class="text-[11px] text-stone-400 block mt-1">Issued: {{ cert.issue_date }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="pt-3 border-t border-stone-100 flex items-center justify-between text-xs font-semibold">
+                        {% if cert.certificate_image %}
+                        <a href="{{ cert.certificate_image.url }}" target="_blank" class="text-stone-600 hover:text-charcoal">View Image</a>
+                        {% endif %}
+
+                        {% if cert.credential_url %}
+                        <a href="{{ cert.credential_url }}" target="_blank" class="text-terracotta hover:underline">View &rarr;</a>
+                        {% elif cert.certificate_image %}
+                        <a href="{{ cert.certificate_image.url }}" target="_blank" class="text-terracotta hover:underline">View &rarr;</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-1 sm:col-span-2 lg:col-span-4 text-center py-8 text-stone-500 text-sm">
+                Certificates will be added soon.
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- 07 / Contact Section -->
+    <section id="contact" class="max-w-6xl mx-auto px-6 py-24 border-t border-stone-200">
+        <p class="text-terracotta text-xs font-mono uppercase tracking-widest mb-3">07 / Contact</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold mb-12">Get in touch</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <!-- Left Info Column -->
+            <div class="lg:col-span-5 space-y-8">
+                <p class="text-stone-600 leading-relaxed">
+                    Open for <strong class="text-charcoal font-semibold">internships and entry-level roles</strong>.
+                    Reach out for projects or collaborations.
+                </p>
+                <div class="inline-flex items-center gap-2 text-xs font-mono text-emerald-700">
+                    ⚡ Usually responds within 12 hours
+                </div>
+                <div class="space-y-4 text-sm pt-4 border-t border-stone-200">
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-stone-400 block tracking-wider">Email</span>
+                        <a href="mailto:azadhussain.dev@gmail.com" class="font-semibold text-charcoal hover:underline">azadhussain1719@gmail.com</a>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-stone-400 block tracking-wider">Phone</span>
+                        <p class="font-semibold text-charcoal">+91 7254963732</p>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-stone-400 block tracking-wider">Location</span>
+                        <p class="font-semibold text-charcoal">Bengaluru, India</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <a href="https://linkedin.com" target="_blank" class="px-5 py-2.5 rounded-full border border-stone-300 text-xs font-semibold hover:bg-stone-100 transition">LinkedIn</a>
+                    <a href="https://github.com/azadhussain92" target="_blank" class="px-5 py-2.5 rounded-full border border-stone-300 text-xs font-semibold hover:bg-stone-100 transition">GitHub</a>
+                </div>
+            </div>
+            <!-- Right WhatsApp Form Card -->
+            <div class="lg:col-span-7 bg-white p-8 sm:p-10 rounded-3xl border border-stone-200 shadow-sm">
+                <form id="contactWhatsAppForm" onsubmit="handleWhatsAppSubmit(event)" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-stone-600 mb-1.5">Name</label>
+                            <input type="text" id="wa_name" placeholder="Your full name" required class="w-full px-4 py-3 rounded-xl border border-stone-200 bg-stone-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-stone-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-stone-600 mb-1.5">Email</label>
+                            <input type="email" id="wa_email" placeholder="your@email.com" required class="w-full px-4 py-3 rounded-xl border border-stone-200 bg-stone-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-stone-400">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1.5">Subject</label>
+                        <input type="text" id="wa_subject" placeholder="What's this about?" required class="w-full px-4 py-3 rounded-xl border border-stone-200 bg-stone-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-stone-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1.5">Message</label>
+                        <textarea id="wa_message" rows="4" placeholder="Tell me about the opportunity..." required class="w-full px-4 py-3 rounded-xl border border-stone-200 bg-stone-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-stone-400"></textarea>
+                    </div>
+                    <div class="flex items-center justify-end gap-3 pt-3">
+                        <button type="reset" class="px-6 py-2.5 rounded-full border border-stone-300 text-xs font-semibold text-stone-600 hover:bg-stone-100 transition">
+                            Reset
+                        </button>
+                        <button type="submit" class="px-6 py-2.5 rounded-full bg-navybtn text-white text-xs font-semibold hover:bg-slate-800 transition shadow-sm">
+                            Send via WhatsApp
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript code here -->
+    <!-- Filter Script -->
+    <script>
+        function filterTechCategory(category, clickedBtn) {
+            // 1. Button active style
+            const btns = document.querySelectorAll('#tech-filters-group .tech-filter-btn');
+            btns.forEach(btn => {
+                btn.className = "tech-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition";
+            });
+            clickedBtn.className = "tech-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-navybtn text-white shadow-sm transition";
+            // 2. Filter matching cards
+            const cards = document.querySelectorAll('#tech-cards-box .tech-card-item');
+            cards.forEach(card => {
+                if (card.getAttribute('data-cat') === category) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+        // Initial filter to Core on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const coreBtn = document.querySelector('#tech-filters-group .tech-filter-btn');
+            if (coreBtn) {
+                filterTechCategory('core', coreBtn);
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const navLinks = document.querySelectorAll('nav a');
+            const sections = document.querySelectorAll('section[id]');
+            // Move the red underline to the active section's navigation link as the user scrolls.
+            window.addEventListener('scroll', function () {
+                const scrollPosition = window.pageYOffset + 150;
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    const sectionId = section.getAttribute('id');
+                    // Check whether the current scroll position is within this section.
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        navLinks.forEach(link => {
+                            // Remove the red underline and active styling from all navigation links.
+                            link.classList.remove('text-charcoal', 'border-b-2', 'border-terracotta');
+                            link.classList.add('text-stone-600');
+                            // Underline the active section's navigation link in red.
+                            const href = link.getAttribute('href');
+                            if (href === `#${sectionId}` || href === `/#${sectionId}`) {
+                                link.classList.add('text-charcoal', 'border-b-2', 'border-terracotta');
+                                link.classList.remove('text-stone-600');
+                            }
+                        });
+                    }
+                });
+            });
+
+            // 2. When a navigation link is clicked, scroll smoothly to the section, leaving room for the sticky header.
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    const targetId = href.includes('#') ? '#' + href.split('#')[1] : null;
+                    if (targetId) {
+                        const targetSec = document.querySelector(targetId);
+                        if (targetSec) {
+                            e.preventDefault();
+                            const headerHeight = 80;
+                            const elementPosition = targetSec.getBoundingClientRect().top;
+                            const offsetPosition = elementPosition + window.pageYOffset - headerHeight;
+                            window.scrollTo({
+                                top: offsetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const roles = [
+                "Python Developer",
+                "Django Developer",
+                "Data Science",
+                "Data Analytics",
+                "FastAPI"
+            ];
+            let roleIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            const speed = 100; 
+            const deleteSpeed = 50; 
+            const pauseTime = 1500; 
+            const targetElement = document.getElementById("typewriter-text");
+            function typeEffect() {
+                const currentRole = roles[roleIndex];
+                if (isDeleting) {
+                    targetElement.textContent = currentRole.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    targetElement.textContent = currentRole.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+                let delay = isDeleting ? deleteSpeed : speed;
+                if (!isDeleting && charIndex === currentRole.length) {
+                    delay = pauseTime;
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                    delay = 400;
+                }
+                setTimeout(typeEffect, delay);
+            }
+            if (targetElement) {
+                typeEffect();
+            }
+        });
+
+        window.filterProjects = function (categoryKey, clickedBtn) {
+            // 1. Button active style toggle
+            const buttons = document.querySelectorAll('#project-filter-group .proj-filter-btn');
+            buttons.forEach(btn => {
+                btn.className = "proj-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition cursor-pointer";
+            });
+            clickedBtn.className = "proj-filter-btn px-5 py-2 rounded-full text-xs font-semibold bg-terracotta text-white shadow-sm transition cursor-pointer";
+
+            // 2. Featured Big Card Filter
+            const featuredCard = document.getElementById('featured-project-card');
+            if (featuredCard) {
+                const featuredCat = featuredCard.getAttribute('data-cat');
+                if (categoryKey === 'all' || featuredCat === categoryKey) {
+                    featuredCard.style.display = 'grid';
+                } else {
+                    featuredCard.style.display = 'none';
+                }
+            }
+
+            const cards = document.querySelectorAll('.project-item-card');
+            cards.forEach(card => {
+                const itemCat = card.getAttribute('data-cat');
+                if (categoryKey === 'all' || itemCat === categoryKey) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        };
+        // Activate the "All" filter when the page loads.
+        document.addEventListener('DOMContentLoaded', function () {
+            const defaultBtn = document.querySelector('#project-filter-group .proj-filter-btn');
+            if (defaultBtn) {
+                window.filterProjects('all', defaultBtn);
+            }
+        });
+        // <!-- WhatsApp Redirection Script -->
+        function handleWhatsAppSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('wa_name').value.trim();
+            const email = document.getElementById('wa_email').value.trim();
+            const subject = document.getElementById('wa_subject').value.trim();
+            const message = document.getElementById('wa_message').value.trim();
+            // Set your WhatsApp number here, including the country code without the "+" sign.
+            const phoneNumber = "+917254963732";
+            const formattedMessage = `Hello Azad,\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}`;
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(formattedMessage)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+        // --- Scroll to Top Visibility & Smooth Click ---
+        const scrollTopBtn = document.getElementById('scrollToTopBtn');
+        if (scrollTopBtn) {
+           // Show the button only after the user scrolls more than 300 pixels from the top.
+            window.addEventListener('scroll', function () {
+                if (window.pageYOffset > 300) {
+                    scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+                    scrollTopBtn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                } else {
+                    scrollTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+                    scrollTopBtn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                }
+            });
+            // Scroll smoothly to the top when the button is clicked.
+            scrollTopBtn.addEventListener('click', function () {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+    </script>
+    <!-- Scroll-to-top floating button -->
+    <a href="#home" class="fixed bottom-6 right-6 w-11 h-11 bg-navybtn text-white rounded-full flex items-center justify-center shadow-lg hover:bg-slate-800 transition z-50"> &uarr;
+    </a>
+    <!-- Footer -->
+    <footer class="border-t border-stone-200 py-6 text-center text-xs text-stone-500"> &copy; 2026 Azad Hussain · Python Full Stack Developer
+    </footer>
+</body>
+
+</html>

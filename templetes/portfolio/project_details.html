@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ project.title }} | Azad Hussain</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF6F0',
+                        terracotta: '#D9653B',
+                        charcoal: '#1A1816',
+                        navybtn: '#1E293B',
+                    },
+                    fontFamily: {
+                        serif: ['Fraunces', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-stone-200/70">
+        <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="{% url 'home' %}" class="flex items-center gap-3 group">
+                <span class="w-10 h-10 rounded-lg bg-navybtn text-white font-bold flex items-center justify-center text-sm shadow-sm">AH</span>
+                <span class="font-serif font-bold text-lg tracking-tight group-hover:text-terracotta transition">Azad Hussain</span>
+            </a>
+
+            <div class="flex items-center gap-4">
+                <a href="/#projects" class="text-xs font-semibold text-stone-600 hover:text-charcoal transition">&larr; Back to Projects</a>
+                <a href="/#contact" class="px-5 py-2 rounded-full bg-navybtn text-white text-xs font-medium hover:bg-slate-800 transition">Hire Me</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Project Details Main Section -->
+    <main class="max-w-5xl mx-auto px-6 py-12 flex-1 w-full">
+        
+        <!-- Category & Title -->
+        <div class="mb-8 space-y-3">
+            <span class="text-terracotta text-xs font-mono uppercase tracking-widest font-semibold">
+                {{ project.category|default:"Full Stack Web Application" }}
+            </span>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-charcoal">
+                {{ project.title }}
+            </h1>
+        </div>
+
+        <!-- Hero Preview Image -->
+        <div class="bg-white rounded-3xl border border-stone-200/80 p-4 sm:p-6 shadow-sm mb-12">
+            <div class="rounded-2xl overflow-hidden bg-stone-100 max-h-[500px] flex items-center justify-center border border-stone-100">
+                {% if project.image %}
+                    <img src="{{ project.image.url }}" alt="{{ project.title }}" class="w-full h-full object-cover">
+                {% else %}
+                    <div class="py-28 text-stone-400 font-mono text-sm">No Preview Screenshot Available</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <!-- Left Column: Case Study Details -->
+            <div class="lg:col-span-8 space-y-8">
+                
+                <!-- Project Overview -->
+                <div class="bg-white p-8 rounded-3xl border border-stone-200/80 shadow-sm space-y-4">
+                    <h2 class="font-serif text-2xl font-bold">Project Overview</h2>
+                    <p class="text-stone-600 leading-relaxed text-sm sm:text-base">
+                        {{ project.description }}
+                    </p>
+                </div>
+
+                <!-- Technical Breakdown (Problem / Approach / Result) -->
+                {% if project.problem or project.approach or project.result %}
+                <div class="bg-stone-50/80 p-8 rounded-3xl border border-stone-200/80 space-y-6">
+                    <h2 class="font-serif text-2xl font-bold">System Architecture & Execution</h2>
+
+                    {% if project.problem %}
+                    <div class="space-y-1.5">
+                        <span class="text-xs font-mono uppercase tracking-wider text-terracotta font-bold">The Problem</span>
+                        <p class="text-sm text-stone-700 leading-relaxed">{{ project.problem }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if project.approach %}
+                    <div class="space-y-1.5">
+                        <span class="text-xs font-mono uppercase tracking-wider text-terracotta font-bold">The Approach</span>
+                        <p class="text-sm text-stone-700 leading-relaxed">{{ project.approach }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if project.result %}
+                    <div class="space-y-1.5">
+                        <span class="text-xs font-mono uppercase tracking-wider text-terracotta font-bold">The Result</span>
+                        <p class="text-sm text-stone-700 leading-relaxed">{{ project.result }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+            </div>
+
+            <!-- Right Column: Sidebar Meta Info -->
+            <div class="lg:col-span-4 space-y-6">
+                
+                <!-- Action Links Box -->
+                <div class="bg-white p-6 rounded-3xl border border-stone-200/80 shadow-sm space-y-3">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-stone-400 block">Actions</span>
+                    
+                    {% if project.live_link %}
+                    <a href="{{ project.live_link }}" target="_blank" rel="noopener noreferrer" 
+                       class="w-full block text-center py-3 px-4 rounded-xl bg-navybtn text-white text-xs font-semibold hover:bg-slate-800 transition">
+                        View Live Project &rarr;
+                    </a>
+                    {% endif %}
+
+                    {% if project.github_link %}
+                    <a href="{{ project.github_link }}" target="_blank" rel="noopener noreferrer" 
+                       class="w-full block text-center py-3 px-4 rounded-xl border border-stone-300 text-charcoal text-xs font-semibold hover:bg-stone-50 transition">
+                        View Source Code (GitHub)
+                    </a>
+                    {% endif %}
+                </div>
+
+                <!-- Technologies Used Box -->
+                <div class="bg-white p-6 rounded-3xl border border-stone-200/80 shadow-sm space-y-4">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-stone-400 block">Technologies</span>
+                    <div class="flex flex-wrap gap-2">
+                        <!-- Comma separated string ko chips me todne ke liye -->
+                        <span class="px-3 py-1.5 bg-stone-100 border border-stone-200 rounded-lg text-xs font-semibold text-stone-700">
+                            {{ project.technologies }}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Quick Navigation Box -->
+                <div class="bg-stone-100/70 p-6 rounded-3xl border border-stone-200/70 text-center space-y-2">
+                    <p class="text-xs text-stone-500">Interested in this implementation?</p>
+                    <a href="/#contact" class="text-xs font-bold text-terracotta hover:underline block">
+                        Get in touch for collaboration &rarr;
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-stone-200/80 py-8 text-center text-xs text-stone-500">
+        &copy; 2026 Azad Hussain · Python Full Stack Developer
+    </footer>
+
+</body>
+</html>
