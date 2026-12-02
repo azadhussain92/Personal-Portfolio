@@ -1,14 +1,26 @@
 # 👨‍💻 Personal Portfolio Website
 
-A dynamic and responsive **Personal Portfolio Website** developed using **Python and Django** to showcase my technical skills, projects, education, certifications, and professional experience.
+## 📌 Project Overview
 
-The portfolio is designed to provide a clear overview of my technical background, development journey, and practical experience in building web applications. It features a clean and user-friendly interface with dedicated sections for introducing myself, highlighting my skills, and presenting my development projects.
+The **Personal Portfolio Website** is a dynamic, database-driven web application developed using **Python, Django, and MySQL** to establish a professional online presence and showcase my technical expertise, development projects, and professional journey.
 
-The website includes a dynamic project management system that allows projects to be displayed based on categories such as Full Stack Development, Machine Learning, Data & BI, and Web Development. Visitors can explore individual projects, view their descriptions, understand the technologies used, and access relevant project links.
+Unlike a static portfolio, this application uses Django's backend functionality to manage and display portfolio content dynamically. It provides an interactive platform where visitors can explore my profile, technical skills, educational background, certifications, and hands-on development projects.
 
-Built with Django on the backend, the application uses MySQL for database management and HTML, CSS, JavaScript, and Bootstrap for the frontend. Django's admin panel makes it easier to manage portfolio content, project information, and featured projects without manually editing the source code.
+The application includes a structured project management system that organizes projects into multiple categories, including Full Stack Development, Machine Learning, Data & BI, and Web Development. Each project has its own details, including descriptions, technologies used, project images, and relevant links. Featured projects can also be highlighted to make important work more visible.
 
-The main goal of this project is to create a professional online presence, demonstrate practical web development knowledge, and provide recruiters and developers with an easy way to explore my skills and projects.
+### Key Functional Highlights
+
+- **Dynamic Content Management:** Manage portfolio information and project details through Django Admin.
+- **Project Categorization:** Organize and filter projects based on development domains.
+- **Featured Projects:** Highlight selected projects on the portfolio homepage.
+- **Project Details:** Display individual project information, descriptions, technology stacks, and links.
+- **Database Integration:** Use MySQL to store and manage portfolio data.
+- **Responsive Design:** Provide a consistent browsing experience across desktop, tablet, and mobile devices.
+- **Reusable Architecture:** Organize application functionality using Django apps, models, views, templates, and URL routing.
+
+### Project Objective
+
+The primary objective is to build a maintainable and dynamic portfolio application that demonstrates practical knowledge of backend development, database integration, Django application architecture, and frontend technologies while providing recruiters and developers with a central place to explore my technical work.
 ## 🚀 Tech Stack
 
 ### Backend
