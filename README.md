@@ -1,9 +1,14 @@
 # 👨‍💻 Personal Portfolio Website
 
-A dynamic and responsive Personal Portfolio Website developed using **Python and Django** to showcase my technical skills, projects, education, and professional experience.
+A dynamic and responsive **Personal Portfolio Website** developed using **Python and Django** to showcase my technical skills, projects, education, certifications, and professional experience.
 
-The website provides an organized platform to explore my development work, technical knowledge, and portfolio projects.
+The portfolio is designed to provide a clear overview of my technical background, development journey, and practical experience in building web applications. It features a clean and user-friendly interface with dedicated sections for introducing myself, highlighting my skills, and presenting my development projects.
 
+The website includes a dynamic project management system that allows projects to be displayed based on categories such as Full Stack Development, Machine Learning, Data & BI, and Web Development. Visitors can explore individual projects, view their descriptions, understand the technologies used, and access relevant project links.
+
+Built with Django on the backend, the application uses MySQL for database management and HTML, CSS, JavaScript, and Bootstrap for the frontend. Django's admin panel makes it easier to manage portfolio content, project information, and featured projects without manually editing the source code.
+
+The main goal of this project is to create a professional online presence, demonstrate practical web development knowledge, and provide recruiters and developers with an easy way to explore my skills and projects.
 ## 🚀 Tech Stack
 
 ### Backend
