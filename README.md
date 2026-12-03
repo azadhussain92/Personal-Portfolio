@@ -1,69 +1,107 @@
-# 👨‍💻 Personal Portfolio Website
+# 👨‍💻 Azad Hussain | Personal Portfolio
+
+A dynamic and responsive **Personal Portfolio Website** built using Python and Django to showcase my technical skills, professional experience, education, certifications, and development projects.
+
+The portfolio highlights my journey as a Python Full Stack Developer, with a focus on backend development, REST API development, database management, web applications, machine learning, and data analytics.
+
+---
 
 ## 📌 Project Overview
 
-The **Personal Portfolio Website** is a dynamic, database-driven web application developed using **Python, Django, and MySQL** to establish a professional online presence and showcase my technical expertise, development projects, and professional journey.
+The Personal Portfolio is a Django-based web application designed to establish a professional online presence and demonstrate my practical knowledge of software development.
 
-Unlike a static portfolio, this application uses Django's backend functionality to manage and display portfolio content dynamically. It provides an interactive platform where visitors can explore my profile, technical skills, educational background, certifications, and hands-on development projects.
+It provides a centralized platform where recruiters, developers, and visitors can explore my technical expertise, work experience, academic background, certifications, and hands-on projects.
 
-The application includes a structured project management system that organizes projects into multiple categories, including Full Stack Development, Machine Learning, Data & BI, and Web Development. Each project has its own details, including descriptions, technologies used, project images, and relevant links. Featured projects can also be highlighted to make important work more visible.
+The application features a dynamic project showcase with categorized projects, individual project details, technology stacks, GitHub repository links, and live demo links.
 
-### Key Functional Highlights
+The website also includes dedicated sections for my introduction, skills, professional experience, education, certifications, and contact information.
 
-- **Dynamic Content Management:** Manage portfolio information and project details through Django Admin.
-- **Project Categorization:** Organize and filter projects based on development domains.
-- **Featured Projects:** Highlight selected projects on the portfolio homepage.
-- **Project Details:** Display individual project information, descriptions, technology stacks, and links.
-- **Database Integration:** Use MySQL to store and manage portfolio data.
-- **Responsive Design:** Provide a consistent browsing experience across desktop, tablet, and mobile devices.
-- **Reusable Architecture:** Organize application functionality using Django apps, models, views, templates, and URL routing.
+The frontend is designed with a clean, modern, and responsive interface, while Django handles backend functionality and MySQL manages application data.
 
-### Project Objective
+## ✨ Key Features
 
-The primary objective is to build a maintainable and dynamic portfolio application that demonstrates practical knowledge of backend development, database integration, Django application architecture, and frontend technologies while providing recruiters and developers with a central place to explore my technical work.
-## 🚀 Tech Stack
+- **Dynamic Home Page:** Introduction, professional summary, profile image, availability status, and project statistics.
+- **About Me:** Personal introduction, technical focus, development strengths, and professional information.
+- **Technical Skills:** Organized technology stack covering backend, frontend, databases, machine learning, data analytics, and development tools.
+- **Work Experience:** Display professional training, experience, responsibilities, and technologies used.
+- **Project Portfolio:** Showcase development projects with descriptions, categories, and technology stacks.
+- **Project Categories:** Browse projects based on Full Stack, ML & DL, Data & BI, and Web Development.
+- **Project Details:** Explore individual project information and relevant technologies.
+- **GitHub Integration:** Direct links to project source code repositories.
+- **Live Demo Links:** Access available deployed projects.
+- **Education:** Display academic qualifications and educational background.
+- **Certifications:** Dedicated section for professional certifications.
+- **Resume Download:** Allow visitors to download my resume.
+- **Contact Section:** Provide email, phone, LinkedIn, GitHub, and WhatsApp contact options.
+- **Responsive Design:** Optimized for desktop, tablet, and mobile devices.
 
-### Backend
+## 🛠️ Technology Stack
+
+### Backend Development
 - Python
 - Django
 - MySQL
 
-### Frontend
+### Frontend Development
 - HTML5
 - CSS3
 - JavaScript
-- Bootstrap
+- Bootstrap 5
 - Tailwind CSS
 
-### Tools
+### Database
+- MySQL
+- SQL
+
+### Development Tools
 - Visual Studio Code
 - Git
 - GitHub
 - MySQL Workbench
 
-## ✨ Features
-
-- Dynamic Home Page
-- About Me Section
-- Technical Skills
-- Project Portfolio
-- Project Categories
-- Project Details
-- Featured Projects
-- Resume Section
-- Contact Section
-- Responsive User Interface
-- Django Admin Panel for Content Management
-- MySQL Database Integration
+### Additional Technical Skills
+- Django REST Framework
+- FastAPI
+- REST APIs
+- PostgreSQL
+- Pandas
+- NumPy
+- Microsoft Power BI
+- Microsoft Excel
+- Machine Learning
+- Deep Learning
+- Postman
 
 ## 📂 Project Categories
 
-Projects are organized into the following categories:
+The portfolio organizes projects into different development domains.
 
-- Full Stack Development
-- Machine Learning
-- Data & BI
-- Web Development
+### 1. Full Stack Development
+
+- Django Job Portal
+- AI Emergency Response & Hospital Management System
+- Restaurant Management & Food Ordering System
+- Bus Booking & Reservation System
+
+### 2. Machine Learning & Deep Learning
+
+- Road Crash Injury Severity Prediction
+- Breast Cancer Prediction
+
+### 3. Data Analytics & Business Intelligence
+
+- Uber Trip & Revenue Operations Analytics Dashboard
+- Swiggy Sales & Order Performance Analytics Dashboard
+- BlinkIT Grocery Data Analysis – Power BI
+- Amazon Sales Analysis using Power BI
+- Sports Sales Analysis – Power BI
+- Product Sales Dataset Analysis
+- E-Commerce Data Analysis
+- Customer Churn Analysis
+
+### 4. Web Development
+
+- Responsive Landing Page Project
 
 ## 📁 Project Structure
 
@@ -75,6 +113,7 @@ personal_port/
 ├── .gitignore
 │
 ├── personal_port/
+│   ├── __init__.py
 │   ├── settings.py
 │   ├── urls.py
 │   ├── wsgi.py
@@ -87,12 +126,38 @@ personal_port/
 │   ├── urls.py
 │   └── admin.py
 │
-├── templates/
+├── templetes/
 ├── static/
 └── media/
 ```
 
+## 🎓 Education
+
+**Bachelor of Engineering (2021–2025)**
+
+Anna University, Chennai
+
+**Higher Secondary (12th) (2018–2020)**
+
+Ram Dayalu Singh College, Muzaffarpur, Bihar
+
+**Secondary Education (10th) (2018)**
+
+R K S U High School, Brahmpura, Muzaffarpur
+
+## 💼 Professional Experience
+
+**Python Full Stack & Data Science Trainee**
+
+PySpiders, BTM Layout, Bengaluru
+
+**February 2026 – Present**
+
+Technical learning and practical development experience in Python, Django, FastAPI, REST APIs, SQL, frontend technologies, data analysis, and related development tools.
+
 ## ⚙️ Installation and Setup
+
+Follow these steps to run the project locally.
 
 ### 1. Clone the Repository
 
@@ -100,13 +165,13 @@ personal_port/
 git clone https://github.com/azadhussain92/Personal-Portfolio.git
 ```
 
-### 2. Navigate to Project Folder
+### 2. Navigate to the Project Directory
 
 ```bash
 cd Personal-Portfolio
 ```
 
-### 3. Create Virtual Environment
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv venv
@@ -120,7 +185,7 @@ Windows:
 venv\Scripts\activate
 ```
 
-### 5. Install Dependencies
+### 5. Install Required Packages
 
 ```bash
 pip install -r requirements.txt
@@ -134,60 +199,63 @@ Create a MySQL database:
 CREATE DATABASE personal;
 ```
 
-Configure your database credentials in Django settings or environment variables.
+Configure your MySQL database credentials in Django settings or environment variables.
 
-### 7. Apply Migrations
+### 7. Apply Database Migrations
 
 ```bash
 python manage.py makemigrations
 python manage.py migrate
 ```
 
-### 8. Create Superuser
+### 8. Create Django Superuser
 
 ```bash
 python manage.py createsuperuser
 ```
 
-### 9. Run Development Server
+### 9. Run the Development Server
 
 ```bash
 python manage.py runserver
 ```
 
-Open your browser:
+Open the application in your browser:
 
-```text
+**Portfolio Website:**
+
 http://127.0.0.1:8000/
-```
 
-Admin Panel:
+**Django Admin Panel:**
 
-```text
 http://127.0.0.1:8000/admin/
-```
 
-## 🗄️ Database
+## 🗄️ Database Management
 
-MySQL is used as the database for storing portfolio-related information and project details.
+MySQL is used as the primary database for storing and managing portfolio application data.
 
-## 🌐 Deployment
+Django ORM is used for database operations and communication between the application and MySQL database.
 
-Deployment is planned using:
+## 🌐 Deployment & Hosting
 
-- Render – Web Hosting
-- TiDB Cloud – MySQL-Compatible Cloud Database
-- GitHub – Source Code Management
+Planned deployment technologies:
+
+- **Render** – Django application hosting.
+- **Cloud MySQL** – Cloud database hosting.
+- **GitHub** – Source code management and version control.
 
 ## 👨‍💻 Developer
 
 **Azad Hussain**
 
-Python Backend Developer
+Python Full Stack Developer
 
-- GitHub: [azadhussain92](https://github.com/azadhussain92)
-- Portfolio: Coming Soon
+- **GitHub:** [azadhussain92](https://github.com/azadhussain92)
+- **Email:** [azadhussain1719@gmail.com](mailto:azadhussain1719@gmail.com)
+- **Location:** Bengaluru, India
 
 ---
 
-⭐ If you find this project interesting, feel free to explore the repository!
+⭐ If you find this project interesting, feel free to explore the repository and check out my other projects.
+
+**Thank you for visiting my Personal Portfolio!**
